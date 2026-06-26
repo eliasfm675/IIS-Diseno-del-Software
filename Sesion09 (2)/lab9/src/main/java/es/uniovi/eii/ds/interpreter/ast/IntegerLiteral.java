@@ -1,0 +1,18 @@
+package es.uniovi.eii.ds.interpreter.ast;
+
+import es.uniovi.eii.ds.interpreter.visitors.Visitor;
+
+public class IntegerLiteral implements Expression {
+	
+	public String value;
+
+	public IntegerLiteral(String value) {
+		this.value = value;
+	}
+
+	@Override
+	public Object accept(Visitor visitor, Object param) {
+		return visitor.visit(this, null);
+		
+	}
+}
